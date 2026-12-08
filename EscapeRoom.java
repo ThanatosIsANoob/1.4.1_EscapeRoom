@@ -61,19 +61,23 @@ public class EscapeRoom
 
 	    /* process user commands*/
       if (input.equals("left")||input.equals("l")) {
-        System.out.println(game.movePlayer(-1,0));
+        System.out.println(game.movePlayer(-50,0));
       }
       if (input.equals("right")||input.equals("r")) {
-        game.movePlayer(1,0);
+         game.movePlayer(50,0);
+        
       }
       if (input.equals("up")||input.equals("u")) {
-        game.movePlayer(0,1);
+        game.movePlayer(0,-50);
+        
       }
       if (input.equals("down")||input.equals("d")) {
-        game.movePlayer(0,-1);
+        System.out.println(input);
+        game.movePlayer(0,50);
       }
       /* uncomment when user quits */
       // play = false;
+      System.out.println(game.playerLoc);
     }
 
     score += game.endGame();
