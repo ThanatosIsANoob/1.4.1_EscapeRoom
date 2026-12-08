@@ -40,7 +40,7 @@ public class GameGUI extends JComponent
 
   // player image and info
   private Image player;
-  private Point playerLoc;
+  public Point playerLoc;
   private int playerSteps;
 
   // walls, prizes, traps
@@ -101,7 +101,7 @@ public class GameGUI extends JComponent
     // set default config
     totalWalls = 20;
     totalPrizes = 3;
-    totalTraps = 5;
+    totalTraps = 30;
   }
 
  /**
@@ -202,6 +202,7 @@ public class GameGUI extends JComponent
    */
   public boolean isTrap(int newx, int newy)
   {
+    System.out.println("checking for traps");
     double px = playerLoc.getX() + newx;
     double py = playerLoc.getY() + newy;
 
@@ -221,6 +222,7 @@ public class GameGUI extends JComponent
       }
     }
     // there is no trap where player wants to go
+    System.out.println("no trap");
     return false;
   }
 

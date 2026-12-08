@@ -39,9 +39,6 @@ public class EscapeRoom
 
     // size of move
     int m = 60; 
-    // individual player moves
-    int px = 0;
-    int py = 0; 
     
     int score = 0;
 
@@ -52,29 +49,35 @@ public class EscapeRoom
   
     // set up game
     boolean play = true;
+    int moveIncr = 60;
     while (play)
     {
-
+      int x = game.playerLoc.x;
+      int y = game.playerLoc.y;
       // get user command and validate
       System.out.print("Enter command:");
       String input = UserInput.getValidInput(validCommands);
 
 	    /* process user commands*/
       if (input.equals("left")||input.equals("l")) {
-        System.out.println(game.movePlayer(-50,0));
+        System.out.println(game.movePlayer(-moveIncr,0));
       }
       if (input.equals("right")||input.equals("r")) {
-         game.movePlayer(50,0);
+         game.movePlayer(moveIncr,0);
         
       }
       if (input.equals("up")||input.equals("u")) {
-        game.movePlayer(0,-50);
+        game.movePlayer(0,-moveIncr);
         
       }
       if (input.equals("down")||input.equals("d")) {
         System.out.println(input);
-        game.movePlayer(0,50);
+        game.movePlayer(0,moveIncr);
       }
+      if (game.isTrap(x, y)) {
+        game.springTrap(x, y);
+      }
+      game.pickupPrize();
       /* uncomment when user quits */
       // play = false;
       System.out.println(game.playerLoc);
