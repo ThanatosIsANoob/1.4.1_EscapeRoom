@@ -74,13 +74,13 @@ public class EscapeRoom
         System.out.println(input);
         game.movePlayer(0,moveIncr);
       }
-      if (game.isTrap(x, y)) {
-        game.springTrap(x, y);
+      if (input.equals("pickup")||input.equals("p")) {
+        score += game.pickupPrize();
       }
-      game.pickupPrize();
+      System.out.println("score=" + score);
       /* uncomment when user quits */
       // play = false;
-      System.out.println(game.playerLoc);
+      //System.out.println(game.playerLoc);
     }
 
     score += game.endGame();
