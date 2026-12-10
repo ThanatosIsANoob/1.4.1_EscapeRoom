@@ -51,6 +51,7 @@ public class EscapeRoom
     // set up game
     boolean play = true;
     int moveIncr = 60;
+    int jumpIncr = 120;
     while (play)
     {
       int x = game.playerLoc.x;
@@ -72,6 +73,21 @@ public class EscapeRoom
       }
       if (input.equals("down")||input.equals("d")) {
         game.movePlayer(0,moveIncr);
+      }
+      if (input.equals("left")||input.equals("l")) {
+        game.movePlayer(-moveIncr,0);
+      }
+      if (input.equals("jump")||input.equals("jr")) {
+        game.movePlayer(jumpIncr,0);
+      }
+      if (input.equals("jumpup")||input.equals("ju")) {
+        game.movePlayer(0,-jumpIncr);
+      }
+      if (input.equals("jumpdown")||input.equals("jd")) {
+        game.movePlayer(0,jumpIncr);
+      }
+      if (input.equals("jumpleft")||input.equals("jl")) {
+        game.movePlayer(-jumpIncr,0);
       }
       if (input.equals("pickup")||input.equals("p")) {
         score += game.pickupPrize();
@@ -104,5 +120,3 @@ public class EscapeRoom
     System.out.println("steps=" + game.getSteps());
   }
 }
-
-        
