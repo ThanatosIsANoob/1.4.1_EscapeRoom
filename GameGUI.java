@@ -198,31 +198,36 @@ public class GameGUI extends JComponent
    * <P>
    * @param newx a location indicating the space to the right or left of the player
    * @param newy a location indicating the space above or below the player
+   * @param callCondition designates whether this method was used to check for a trap ahead or for a trap at player pos
    * @return true if the new location has a trap that has not been sprung, false otherwise
    */
-  public boolean isTrap(int newx, int newy)
+  public boolean isTrap(int cx, int cy, int callCondition)
   {
-    System.out.println("checking for traps");
-    double px = playerLoc.getX() + newx;
-    double py = playerLoc.getY() + newy;
-
-
+    // System.out.println("checking for traps");
     for (Rectangle r: traps)
     {
-      // DEBUG: System.out.println("trapx:" + r.getX() + " trapy:" + r.getY() + "\npx: " + px + " py:" + py);
+      // DEBUG: System.out.println("trapx:" + r.getX() + " trapy:" + r.getY() + "\npx: " + cx + " py:" + cy);
       // zero size traps have already been sprung, ignore
       if (r.getWidth() > 0)
       {
         // if new location of player has a trap, return true
-        if (r.contains(px, py))
+        if (r.x == cx && r.y == cy)
         {
-          System.out.println("A TRAP IS AHEAD");
+          if (callCondition == 1) {
+            System.out.println("A TRAP IS AHEAD");
+          } else if (callCondition == 2) {
+            System.out.println("A TRAP IS HERE");
+          }
           return true;
         }
       }
     }
     // there is no trap where player wants to go
-    System.out.println("no trap");
+    if (callCondition == 1) {
+      System.out.println("no trap ahead");
+    } else if (callCondition == 2) {
+      System.out.println("no trap at current position");
+    }
     return false;
   }
 
@@ -238,27 +243,25 @@ public class GameGUI extends JComponent
    */
   public int springTrap(int newx, int newy)
   {
-    double px = playerLoc.getX() + newx;
-    double py = playerLoc.getY() + newy;
+    double cx = newx;
+    double cy = newy;
 
     // check all traps, some of which may be already sprung
     for (Rectangle r: traps)
     {
       // DEBUG: System.out.println("trapx:" + r.getX() + " trapy:" + r.getY() + "\npx: " + px + " py:" + py);
-      if (r.contains(px, py))
+      System.out.println("trap x:" + r.getX() + " trap y:" + r.getY() + " trap width:" + r.getWidth() + " trap height:" + r.getHeight());
+      if (r.x == cx && r.y == cy && r.getWidth() == 1)
       {
-        // zero size traps indicate it has been sprung, cannot spring again, so ignore
-        if (r.getWidth() > 0)
-        {
-          r.setSize(0,0);
-          System.out.println("TRAP IS SPRUNG!");
-          return trapVal;
-        }
+        r.setSize(0,0);
+        System.out.println("TRAP IS SPRUNG!");
+        //already an int so casting shouldn't change values
+        return (int) r.getHeight(); // height is used to determine penalty amount
       }
     }
     // no trap here, penalty
     System.out.println("THERE IS NO TRAP HERE TO SPRING");
-    return -trapVal;
+    return 0;
   }
 
   /**
@@ -450,8 +453,10 @@ public class GameGUI extends JComponent
       int w = rand.nextInt(GRID_W);
 
       Rectangle r;
-      r = new Rectangle((w*s + 15),(h*s + 15), 15, 15);
+      //width is used to determine whether active, height used to determine penalty amount
+      r = new Rectangle((w*s + 15),(h*s + 15), 1, (int) (Math.random() * 10 + 0.5));
       traps[numTraps] = r;
+      System.out.println("trap x:" + r.getX() + " trap y:" + r.getY());
      }
   }
 

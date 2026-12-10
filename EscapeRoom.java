@@ -45,7 +45,8 @@ public class EscapeRoom
     Scanner in = new Scanner(System.in);
     String[] validCommands = { "right", "left", "up", "down", "r", "l", "u", "d",
     "jump", "jr", "jumpleft", "jl", "jumpup", "ju", "jumpdown", "jd",
-    "pickup", "p", "quit", "q", "replay", "help", "?"};
+    "pickup", "p", "checktrapleft", "ctl", "checktrapright", "ctr", "checktrapup",
+    "ctu", "checktrapdown", "ctd", "quit", "q", "replay", "help", "?"};
   
     // set up game
     boolean play = true;
@@ -54,33 +55,47 @@ public class EscapeRoom
     {
       int x = game.playerLoc.x;
       int y = game.playerLoc.y;
+      // System.out.println(game.playerLoc);
       // get user command and validate
       System.out.print("Enter command:");
       String input = UserInput.getValidInput(validCommands);
 
 	    /* process user commands*/
       if (input.equals("left")||input.equals("l")) {
-        System.out.println(game.movePlayer(-moveIncr,0));
+        game.movePlayer(-moveIncr,0);
       }
       if (input.equals("right")||input.equals("r")) {
-         game.movePlayer(moveIncr,0);
-        
+        game.movePlayer(moveIncr,0);
       }
       if (input.equals("up")||input.equals("u")) {
         game.movePlayer(0,-moveIncr);
-        
       }
       if (input.equals("down")||input.equals("d")) {
-        System.out.println(input);
         game.movePlayer(0,moveIncr);
       }
       if (input.equals("pickup")||input.equals("p")) {
         score += game.pickupPrize();
       }
+      if (input.equals("checktrapleft")||input.equals("ctl")) {
+        game.isTrap(x-moveIncr, y, 1);
+      }
+      if (input.equals("checktrapright")||input.equals("ctr")) {
+        game.isTrap(x+moveIncr, y, 1);
+      }
+      if (input.equals("checktrapup")||input.equals("ctu")) {
+        game.isTrap(x, y-moveIncr, 1);
+      }
+      if (input.equals("checktrapdown")||input.equals("ctd")) {
+        game.isTrap(x, y+moveIncr, 1);
+      }
+      if (game.isTrap(x, y, 2)) {
+        score -= game.springTrap(x, y);
+      }
       System.out.println("score=" + score);
       /* uncomment when user quits */
       // play = false;
-      //System.out.println(game.playerLoc);
+      System.out.println(game.playerLoc);
+      
     }
 
     score += game.endGame();
