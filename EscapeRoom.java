@@ -107,9 +107,15 @@ public class EscapeRoom
       if (game.isTrap(x, y, 2)) {
         score -= game.springTrap(x, y);
       }
+      if (input.equals("quit")||input.equals("q")) {
+        play = false;
+      }
+      if (input.equals("r")) {
+        game.replay();
+      }
+      
       System.out.println("score=" + score);
-      /* uncomment when user quits */
-      // play = false;
+
       System.out.println(game.playerLoc);
       
     }
