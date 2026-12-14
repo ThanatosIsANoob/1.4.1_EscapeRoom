@@ -53,8 +53,7 @@ public class GameGUI extends JComponent
   private Rectangle[] traps;
 
   // scores, sometimes awarded as (negative) penalties
-  private int prizeVal = 10;
-  private int trapVal = 5;
+  private int prizeVal = 10; 
   private int endVal = 10;
   private int offGridVal = 5; // penalty only
   private int hitWallVal = 5;  // penalty only
@@ -208,7 +207,7 @@ public class GameGUI extends JComponent
     {
       // DEBUG: System.out.println("trapx:" + r.getX() + " trapy:" + r.getY() + "\npx: " + cx + " py:" + cy);
       // zero size traps have already been sprung, ignore
-      if (r.getWidth() > 0)
+      if (r.getWidth() == 1)
       {
         // if new location of player has a trap, return true
         if (r.x == cx && r.y == cy)
@@ -239,9 +238,11 @@ public class GameGUI extends JComponent
    * <P>
    * @param newx a location indicating the space to the right or left of the player
    * @param newy a location indicating the space above or below the player
-   * @return a positive score if a trap is sprung, otherwise a negative penalty for trying to spring a non-existent trap
+   * @param sprung a boolean indicating whether the player stepped on the trap or sprung it from an adjacent location, false when trap stepped on
+   * @return a positive score if a trap is sprung, otherwise a negative penalty for
+   * trying to spring a non-existent trap
    */
-  public int springTrap(int newx, int newy)
+  public int springTrap(int newx, int newy, boolean sprung)
   {
     double cx = newx;
     double cy = newy;
@@ -249,14 +250,14 @@ public class GameGUI extends JComponent
     // check all traps, some of which may be already sprung
     for (Rectangle r: traps)
     {
-      // DEBUG: System.out.println("trapx:" + r.getX() + " trapy:" + r.getY() + "\npx: " + px + " py:" + py);
-      System.out.println("trap x:" + r.getX() + " trap y:" + r.getY() + " trap width:" + r.getWidth() + " trap height:" + r.getHeight());
+      //System.out.println("trap x:" + r.getX() + " trap y:" + r.getY() + " trap width:" + r.getWidth() + " trap height:" + r.getHeight());
       if (r.x == cx && r.y == cy && r.getWidth() == 1)
       {
-        r.setSize(0,0);
         System.out.println("TRAP IS SPRUNG!");
-        //already an int so casting shouldn't change values
-        return (int) r.getHeight(); // height is used to determine penalty amount
+        //capture height to determine penalty amount b4 resetting size, cant return height after resetting and a return cuts off the rest of the func from executing
+        int tmp = (int) r.getHeight(); // height is used to determine penalty amount
+        r.setSize(0,0);
+        return tmp;
       }
     }
     // no trap here, penalty
@@ -337,9 +338,7 @@ public class GameGUI extends JComponent
   }
 
   /**
-   * Reset the board to replay existing game. The method can be called at any time but results in a penalty if called
-   * before the player reaches the far right wall.
-   * <P>
+   * Reset the board to replay existing game. The method can be called at any time
    * @return positive score for reaching the far right wall, penalty otherwise
    */
   public int replay()
@@ -351,7 +350,7 @@ public class GameGUI extends JComponent
     for (Rectangle p: prizes)
       p.setSize(SPACE_SIZE/3, SPACE_SIZE/3);
     for (Rectangle t: traps)
-      t.setSize(SPACE_SIZE/3, SPACE_SIZE/3);
+      t.setSize(1, (int) (Math.random() * 10 + 0.5));
 
     // move player to start of board
     x = START_LOC_X;

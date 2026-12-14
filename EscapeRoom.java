@@ -46,16 +46,18 @@ public class EscapeRoom
     String[] validCommands = { "right", "left", "up", "down", "r", "l", "u", "d",
     "jump", "jr", "jumpleft", "jl", "jumpup", "ju", "jumpdown", "jd",
     "pickup", "p", "checktrapleft", "ctl", "checktrapright", "ctr", "checktrapup",
-    "ctu", "checktrapdown", "ctd", "quit", "q", "replay", "help", "?"};
+    "ctu", "checktrapdown", "ctd", "s", "quit", "q", "replay", "help", "?"};
   
     // set up game
     boolean play = true;
     int moveIncr = 60;
     int jumpIncr = 120;
+    System.out.println("Enter 'help' or '?' for a list of commands.");
     while (play)
     {
-      int x = game.playerLoc.x;
-      int y = game.playerLoc.y;
+      int x = game.x;
+      int y = game.y;
+      boolean moved = false;
       // System.out.println(game.playerLoc);
       // get user command and validate
       System.out.print("Enter command:");
@@ -64,30 +66,35 @@ public class EscapeRoom
 	    /* process user commands*/
       if (input.equals("left")||input.equals("l")) {
         game.movePlayer(-moveIncr,0);
+        moved = true;
       }
       if (input.equals("right")||input.equals("r")) {
         game.movePlayer(moveIncr,0);
+        moved = true;
       }
       if (input.equals("up")||input.equals("u")) {
         game.movePlayer(0,-moveIncr);
+        moved = true;
       }
       if (input.equals("down")||input.equals("d")) {
         game.movePlayer(0,moveIncr);
-      }
-      if (input.equals("left")||input.equals("l")) {
-        game.movePlayer(-moveIncr,0);
+        moved = true;
       }
       if (input.equals("jump")||input.equals("jr")) {
         game.movePlayer(jumpIncr,0);
+        moved = true;
       }
       if (input.equals("jumpup")||input.equals("ju")) {
         game.movePlayer(0,-jumpIncr);
+        moved = true;
       }
       if (input.equals("jumpdown")||input.equals("jd")) {
         game.movePlayer(0,jumpIncr);
+        moved = true;
       }
       if (input.equals("jumpleft")||input.equals("jl")) {
         game.movePlayer(-jumpIncr,0);
+        moved = true;
       }
       if (input.equals("pickup")||input.equals("p")) {
         score += game.pickupPrize();
@@ -104,13 +111,37 @@ public class EscapeRoom
       if (input.equals("checktrapdown")||input.equals("ctd")) {
         game.isTrap(x, y+moveIncr, 1);
       }
-      if (game.isTrap(x, y, 2)) {
-        score -= game.springTrap(x, y);
+      if (input.equals("s")) {
+        game.springTrap(x-moveIncr, y, true);
+        game.springTrap(x+moveIncr, y, true);
+        game.springTrap(x, y-moveIncr, true);
+        game.springTrap(x, y+moveIncr, true);
       }
-      System.out.println("score=" + score);
-      /* uncomment when user quits */
-      // play = false;
-      System.out.println(game.playerLoc);
+      if (input.equals("quit")||input.equals("q")) {
+        play = false;
+      }
+      if (input.equals("replay")) {
+        game.replay();
+      }
+      if (input.equals("help")||input.equals("?")) {
+        System.out.println("Valid commands:");
+        System.out.println("right/r, left/l, up/u, down/d: move player");
+        System.out.println("jump/jr, jumpleft/jl, jumpup/ju, jumpdown/jd: jump 2 spaces");
+        System.out.println("pickup/p: pick up prize");
+        System.out.println("checktrapleft/ctl, checktrapright/ctr, checktrapup/ctu, checktrapdown/ctd: check for trap in direction");
+        System.out.println("quit/q: quit game");
+        System.out.println("replay: reset game");
+        System.out.println("help/?: display this message");
+      }
+
+      //get player values again to handle movement.
+      x = game.x;
+      y = game.y;
+      if (moved && game.isTrap(x, y, 2)) {
+        score -= game.springTrap(x, y, false);
+      }
+
+      System.out.println("score: " + score);
       
     }
 
