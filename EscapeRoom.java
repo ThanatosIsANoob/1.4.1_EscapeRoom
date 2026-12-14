@@ -5,7 +5,6 @@
 * 10/10/2019
 * Copyright(c) 2019 PLTW to present. All rights reserved
 */
-import java.util.Scanner;
 
 /**
  * Create an escape room game where the player must navigate
@@ -36,13 +35,9 @@ public class EscapeRoom
     
     GameGUI game = new GameGUI();
     game.createBoard();
-
-    // size of move
-    int m = 60; 
     
     int score = 0;
 
-    Scanner in = new Scanner(System.in);
     String[] validCommands = { "right", "left", "up", "down", "r", "l", "u", "d",
     "jump", "jr", "jumpleft", "jl", "jumpup", "ju", "jumpdown", "jd",
     "pickup", "p", "checktrapleft", "ctl", "checktrapright", "ctr", "checktrapup",
